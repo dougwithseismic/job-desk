@@ -344,7 +344,8 @@ async function watchCommand() {
       }
     }),
   );
-  await deliver(all, flt, { label: `watch (${ok} of ${boards.length} boards)`, total: all.length, notes, failures: failures.sort() });
+  failures.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  await deliver(all, flt, { label: `watch (${ok} of ${boards.length} boards)`, total: all.length, notes, failures });
   if (!ok) process.exitCode = 1;
 }
 

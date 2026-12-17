@@ -120,7 +120,7 @@ export function finish(job) {
     title,
     company: company ?? 'Unknown company',
     company_domain: job.company_domain ?? null,
-    location: clean(job.location)?.replace(/,(\s*,)+/g, ',').replace(/^[,;\s]+|[,;\s]+$/g, '') || null,
+    location: clean(job.location)?.replace(/,(\s*,)+/g, ',').replace(/^[,;\s]+/, '').replace(/[,;\s]+$/, '') || null,
     workplace: job.workplace || 'unknown',
     url,
     apply_url: apply && apply !== url ? apply : null,
